@@ -1,33 +1,31 @@
 .card{
-    cursor:pointer;
-    padding: 20px;
-    width:20vw;
-    height:20vh;
-    border-radius: 10px;
+    cursor: pointer;
+    width: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0b0b0b, #0a0a0a);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
-.card-img{
-    width:100%;
-    height:100%;
-    border-radius: 10px;
+.card:hover{
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.65);
 }
-.card-img:hover{
-    width:100%;
-    height:100%;
-    border-radius: 10px;
-    opacity: 0.5;
-}
-h1{
-    margin:0px;
-}
-.card-title{
-    font-size:25px;
-    margin:10px;
-}
-.cardType{
-    margin-top:10px;
-    margin:10px;
-    background-color:grey;
-    padding:6px;
-    font-size: x-small;
-    border-radius:20px;
+.card-media{ position: relative; width: 100%; height: 320px; overflow: hidden; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.6)); }
+.card-img{ max-width:100%; max-height:100%; object-fit: contain; display:block; }
+.card-overlay{ position:absolute; left:0; right:0; bottom:0; padding:12px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 60%); }
+.card-meta{ display:flex; flex-direction:column; gap:6px; color:#fff; }
+.card-title{ font-size:16px; font-weight:700; }
+.card-type{ font-size:12px; background: rgba(255,255,255,0.06); padding:6px 8px; border-radius:14px; display:inline-block; width:fit-content; }
+
+/* actions (hidden until hover) */
+.card-actions{ display:flex; gap:8px; margin-top:10px; opacity:0; transform: translateY(6px); transition: opacity 0.28s ease, transform 0.28s ease; }
+.card .action{ padding:8px 10px; border-radius:999px; border:none; cursor:pointer; font-weight:700; }
+.card .action.play{ background: linear-gradient(90deg, var(--accent-1,#ff4b4b), var(--accent-2,#b30000)); color:#fff; }
+.card .action.details{ background: rgba(255,255,255,0.04); color:#fff; }
+.card:hover .card-actions{ opacity:1; transform: translateY(0); }
+
+@media (max-width: 900px){
+    .card{ width: 160px; }
+    .card-media{ height: 220px; }
 }
