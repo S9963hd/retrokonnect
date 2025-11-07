@@ -1,0 +1,87 @@
+import { useState, useEffect, useCallback } from 'react'
+import './Main.css';
+import Card from '../components/Card.jsx';
+import axios from 'axios';
+
+const Main = () => {
+  const [trendingGames, setTrendingGames] = useState([]);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const nextGame = useCallback(() => {
+    if (trendingGames.length > 0) {
+      setCarouselIndex(prevIndex => 
+        prevIndex === trendingGames.length - 1 ? 0 : prevIndex + 1
+      );
+    }
+  }, [trendingGames.length]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        let response = await axios.get('http://localhost:3001/newly-launched-games');
+        setTrendingGames(response.data);
+      } catch(err) {
+        console.log("Error Occurred", err);
+      }
+    };
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    let intervalId;
+    if (!isPaused && trendingGames.length > 0) {
+      intervalId = setInterval(nextGame, 2000);
+    }
+    return () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    };
+  }, [isPaused, nextGame, trendingGames.length]);
+
+  if (trendingGames.length === 0) {
+    return null;
+  }
+
+  return (
+    <div style={{ color: 'white' }}>
+      <div 
+        className="banner" 
+        style={{
+          backgroundImage: `linear-gradient(to top, black, transparent), url("${trendingGames[carouselIndex].image}")`
+        }}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <div className="bannerBox">
+          <h1 className="bannerTitle">{trendingGames[carouselIndex].name}</h1>
+          <p>{trendingGames[carouselIndex].description}</p>
+          <button className="button">View More</button>
+          <ul className="carousel">
+            {trendingGames.map((game, index) => (
+              <li 
+                key={index}
+                onClick={() => setCarouselIndex(index)}
+                className={index === carouselIndex ? 'active' : ''}
+              >
+                <img src={game.image} alt={game.name} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div style={{ paddingLeft: '80px' }}>
+        <h1>Trending Games</h1>
+        <div className="container">
+          {trendingGames.map((game, index) => (
+            <Card key={index} game={game} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Main

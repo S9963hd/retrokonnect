@@ -1,15 +1,23 @@
-.navbarContainer{
-    position:absolute;
+.navbarContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100vw;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background-color 0.3s ease;
 }
-.navbar{
-    display:flex;
+
+.navbar {
+    display: flex;
     justify-content: space-between; 
-    align-items:center;
-    padding:18px;
-    padding-left:40px;
-    padding-right:40px;
-    color:white;
+    align-items: center;
+    padding: 18px 40px;
+    color: white;
+    max-width: 1440px;
+    margin: 0 auto;
 }
 .navbarLogo{
     width:15vw;
@@ -53,16 +61,23 @@
     scrollbar-width: none;
     overflow-y: scroll;
     padding:0px;
+    padding-bottom: 10px;
     border-radius:5px;
     top:80px;
     right:130px;
     background-color: #131313;
     > li{
         margin-bottom:5px;
-        padding:10px;
         cursor: pointer;
     }
     >li:hover{
         background-color: #101010;
     }
+}
+.searchItem{
+    display: flex;
+    align-items: center;
+}
+.searchItemImage{
+    width:10vw;
 }

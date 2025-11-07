@@ -1,51 +1,117 @@
-.banner{
-    width:100vw;
-    height:100vh;
-    background-size: cover;
-    color:white;
-    transition: ease-in-out;
+.banner {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    color: white;
+    overflow: hidden;
 }
-.bannerBox{
-    width:40vw;
+
+.banner-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 0.5s ease-in-out;
+    opacity: 0;
+}
+
+.banner-image.active {
+    opacity: 1;
+}
+
+.bannerBox {
     position: absolute;
     top: 200px;
     left: 150px;
+    width: 40vw;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease forwards;
 }
-.bannerTitle{
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bannerTitle {
     font-size: 80px;
     color: white;
 }
-.button{
-    margin-top:20px;
-    padding:10px;
-    padding-left:20px;
-    padding-right:20px;
-    border-radius:2px;
-    background-color:red;
-    border:none;
-    color:white;
-    font-size:20px;
-    cursor:pointer;
+
+.button {
+    padding: 10px 20px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 2px;
+    background-color: #ff0000;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
-.container{
-    display:grid;
+
+.button:hover {
+    background-color: #cc0000;
+}
+
+.container {
+    display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap:60px 10px;
+    gap: 60px 10px;
+    padding: 20px;
 }
-.carousel{
-    margin:20px;
+
+.carousel {
     display: flex;
     justify-content: flex-start;
     width: 30vw;
-    overflow-x: scroll;
-    li{
-        list-style:none;
-        margin:5px;
-    }
-    img{
-        cursor:pointer;
-        width: 10vw;
-        height: auto;
-        border-radius:10px;
-    }
+    margin: 20px;
+    overflow-x: auto;
+}
+
+.carousel li {
+    list-style: none;
+    margin: 5px;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.carousel li.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #ff0000;
+    border-radius: 2px;
+}
+
+.carousel li:hover {
+    transform: translateY(-2px);
+}
+
+.carousel img {
+    width: 10vw;
+    height: auto;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.carousel li.active img {
+    border-color: #ff0000;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.carousel img:hover {
+    transform: scale(1.05);
 }

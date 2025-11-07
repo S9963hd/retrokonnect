@@ -3,11 +3,13 @@ import './Navigation.css';
 import axios from 'axios';
 const Navigation = () => {
   const [searchItems,setSearchItems]=useState("");
+  const [resultlist,setResultlist]=useState([]);
   useEffect(()=>{
     const fetchSearchResults=async()=>{
       try{
-        let response=await axios.get(`http://localhost:3001/search/${searchItems}`);
+        let response=await axios.get(`http://localhost:3001/all-games/${searchItems}`);
         console.log("Search Results",response.data);
+        setResultlist(response.data);
       }
       catch(err){
         console.log("Error Occured",err);
@@ -25,8 +27,8 @@ const Navigation = () => {
           <img src="/assets/userIcon.png" alt="userIcon" className="userIcon"/>
           {searchItems.length?<ul className="searchResult">
             {
-              searchItems.length && searchItems.split("").map((item)=>{
-                return <li className="searchItem">sanjay</li>
+            resultlist.map((item)=>{
+                return <li className="searchItem"><img src={item.image} className="searchItemImage"/>{item.name}</li>
               })
             }
           </ul>:""}
